@@ -13,7 +13,7 @@ Im Hauptordner liegt das fertige Spiel. Der Quellcode und die Bauskripte liegen 
 ## Verwendete Werke
 
 - Autos: nach „Car Concept“ von Eric Chadwick, Darmstadt Graphics Group GmbH, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Logos entfernt, vereinfacht, zu vier Karosserieformen umgeformt, verbeult und gealtert.
-- Hände: [WebXR Input Profiles](https://github.com/immersive-web/webxr-input-profiles) (MIT), in Griffhaltung gebracht, Unterarm und Ärmel ergänzt.
+- Hände: freies Körpermodell von [MakeHuman/MPFB](https://github.com/makehumancommunity/mpfb2) (CC0), in Blender in Griffhaltung gebracht, mit Haut, Unterarm und Ärmel. Skripte in `quelle/build/haende/`
 - Himmel „Spruit Sunrise“: Poly Haven
 - Gescannte Steine: [Poly Haven](https://polyhaven.com), CC0. In Blender vereinfacht und in Texturen gebacken
 - Bäume und Boden: [ez-tree](https://github.com/dgreenheck/ez-tree), Laub in Blender gerendert
