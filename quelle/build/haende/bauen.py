@@ -37,7 +37,7 @@ def bau(side,elbow,seed,mx):
     else:s=.002+(k-5)/K*L2;rr=0
     wd=wx+(.055-wx)*S(.02,.30,s);hg=hx+(.052-hx)*S(.02,.30,s);f_=0
     for i,(fr,am,sp) in enumerate(((58,.0030,1),(97,.0022,-2),(151,.0013,3),(33,.0026,1))):
-      w_=np.sin(s*fr*(1-.55*S(0,.35,s))*1.6+sp*t+ph[i]+1.3*np.sin(t*2+ph[i+3]+s*14));f_=f_+am*(1-np.abs(w_))**1.6*1.5
+      w_=np.sin(s*fr*(1-.55*S(0,.35,s))*1.6+sp*t+ph[i]+1.3*np.sin(t*2+ph[i+3]+s*14));f_=f_+am*((1-np.sqrt(w_*w_+.05))*1.25+.05).clip(0)**1.5*1.15
     z_=1.6*np.exp(-((s-.055)/.035)**2)+.9*np.exp(-((s-.20)/.09)**2)+.35;f_=f_*z_*S(.026,.05,s);cu=.0016*S(.024,.021,s) if k>=5 else 0;sag=-V(0,1,0)*.006*S(.03,.12,s)
     rg.append(p0+u*s+np.outer(np.cos(t),up)*(hg+rr+cu+f_)[:,None]+np.outer(np.sin(t),tw)*(wd+rr+cu+f_)[:,None]+sag);al.append(np.column_stack([np.full(m,20.),np.full(m,s),t]))
   P3,F3=loft(rg);a=P3[F3];nn=np.cross(a[:,2]-a[:,0],a[:,3]-a[:,1]);md=a.mean(1)-p0;rd=md-np.outer(md@u,u);F3=F3 if (nn[2000:]*rd[2000:]).sum()>0 else F3[:,::-1]
@@ -58,7 +58,7 @@ def bau(side,elbow,seed,mx):
     PP.append(X);NN.append(N_);AA.append(A_);KK.append(K_);UV.append(uvv);a=X[F_];kurz=np.linalg.norm(a[:,0]-a[:,2],axis=1)<=np.linalg.norm(a[:,1]-a[:,3],axis=1);T=np.where(kurz[:,None],F_[:,[0,1,2,0,2,3]],F_[:,[0,1,3,1,2,3]]).reshape(-1,3);T=T[np.linalg.norm(np.cross(X[T[:,1]]-X[T[:,0]],X[T[:,2]]-X[T[:,0]]),axis=1)>1e-12];II.append(T+o);o+=len(X)
   return [np.concatenate(x) for x in(PP,NN,AA,KK,UV,II)]
 MX=V(-1,1,1);D={}
-r=bau('rechts',(.150,-.300,.430),4,36);l=bau('links',(.235,-.330,.085),9,44);l[0]=l[0]*MX;l[1]=l[1]*MX;l[5]=l[5][:,::-1];D={'rechts':r,'links':l}
+r=bau('rechts',g.ER,4,40);l=bau('links',g.EL,9,40);l[0]=l[0]*MX;l[1]=l[1]*MX;l[5]=l[5][:,::-1];D={'rechts':r,'links':l}
 if __name__=='__main__':
   sc=szene(64,64);sc.cycles.samples=96;wa=json.load(open('build/haende/waffen.json'))['gewehr'];sc.world.light_settings.distance=.05
   def ob(n,p,i):
