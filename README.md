@@ -15,7 +15,8 @@ Im Hauptordner liegt das fertige Spiel. Der Quellcode und die Bauskripte liegen 
 - Autos: nach „Car Concept“ von Eric Chadwick, Darmstadt Graphics Group GmbH, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Logos entfernt, vereinfacht, zu vier Karosserieformen umgeformt, verbeult und gealtert.
 - Hände: [WebXR Input Profiles](https://github.com/immersive-web/webxr-input-profiles) (MIT), in Griffhaltung gebracht, Unterarm und Ärmel ergänzt.
 - Himmel „Spruit Sunrise“: Poly Haven
-- Bäume und Boden: [ez-tree](https://github.com/dgreenheck/ez-tree)
+- Gescannte Steine: [Poly Haven](https://polyhaven.com), CC0. In Blender vereinfacht und in Texturen gebacken
+- Bäume und Boden: [ez-tree](https://github.com/dgreenheck/ez-tree), Laub in Blender gerendert
 - 3D-Bibliothek: [three.js](https://threejs.org)
 - Schriften: Barlow und Barlow Condensed
 
