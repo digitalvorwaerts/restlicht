@@ -1,6 +1,6 @@
 # Restlicht
 
-Egoshooter im Browser, auch als Web-App für den Home-Bildschirm. Eine verlassene, überwucherte Großstadt, drei Störsender und Wachmaschinen, die außer Kontrolle geraten sind. Steuerung mit Maus und Tastatur, Gamepad oder Touch.
+Egoshooter im Browser, auch als Web-App für den Home-Bildschirm. Eine verlassene, überwucherte Großstadt, drei Störsender und Wachmaschinen, die außer Kontrolle geraten sind. Steuerung mit Maus und Tastatur, Gamepad oder Touch, auf Wunsch mit automatischer Zielerfassung.
 
 **Spielen:** https://digitalvorwaerts.github.io/restlicht/
 
@@ -8,13 +8,15 @@ Egoshooter im Browser, auch als Web-App für den Home-Bildschirm. Eine verlassen
 
 ## Aufbau
 
-Im Hauptordner liegt das fertige Spiel. Der Quellcode und die Bauskripte liegen in `quelle/`. Neu bauen: im Ordner `quelle` den Befehl `bash build/alles.sh` ausführen (Node und Python mit NumPy, OpenCV, scikit-image und cairocffi nötig).
+Im Hauptordner liegt das fertige Spiel. Der Quellcode und die Bauskripte liegen in `quelle/`. Neu bauen: im Ordner `quelle` den Befehl `bash build/alles.sh` ausführen (Node und Python mit NumPy, OpenCV und cairocffi nötig).
 
 ## Verwendete Werke
 
+- Autos: nach „Car Concept“ von Eric Chadwick, Darmstadt Graphics Group GmbH, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Logos entfernt, vereinfacht, zu vier Karosserieformen umgeformt, verbeult und gealtert.
+- Hände: [WebXR Input Profiles](https://github.com/immersive-web/webxr-input-profiles) (MIT), in Griffhaltung gebracht, Unterarm und Ärmel ergänzt.
 - Himmel „Spruit Sunrise“: Poly Haven
 - Bäume und Boden: [ez-tree](https://github.com/dgreenheck/ez-tree)
 - 3D-Bibliothek: [three.js](https://threejs.org)
 - Schriften: Barlow und Barlow Condensed
 
-Gebäude, Fahrzeuge, Waffen, Maschinen, Baustoffe und Klang sind eigens für dieses Spiel erzeugt.
+Gebäude, Waffen, Maschinen, Baustoffe und Klang sind eigens für dieses Spiel erzeugt.

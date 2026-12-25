@@ -1,0 +1,21 @@
+// Bereitet das Fahrzeugmodell „Car Concept“ (Eric Chadwick, CC BY 4.0) auf: Teile nach Material zusammengefasst, ein Rad einzeln, zwei Feinheitsstufen.
+// Die Karosserieformen (Limousine, Kombi, Coupé) entstehen daraus beim Laden in site/autos.js
+import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import {MeshoptSimplifier as S} from 'meshoptimizer';import {Matrix4,Matrix3,Vector3} from 'three';import fs from 'fs';
+await S.ready;const d=await new NodeIO().registerExtensions(ALL_EXTENSIONS).read(process.argv[2]||'dl/CarConcept.glb'),R=d.getRoot();
+const drop=/Wipers|Engine|License|Pedal|HoodInterior|HoodUnder|Axles|SteeringHandle|Emblem|Underside|BrakePad/;
+const kind=(n,m)=>/Paint 1/.test(m)?0:/Paint 2/.test(m)?1:/Glass/.test(m)?3:/Headlight/.test(m)?6:/Brakelight/.test(m)?7:/Signal/.test(m)?8:/Mirror/.test(m)?9:/Tire/.test(m)?10:/Rim/.test(m)?11:/Disc/.test(m)?12:/Hardware/.test(m)?5:/^Interior/.test(n)||/Interior|Panel Sides|Floormat|Dashboard/.test(m)?4:2;
+const K={},W={},hub=[];
+for(const n of R.listNodes()){const M=n.getMesh();if(!M||drop.test(n.getName()))continue;let p=n,w=null;while(p){if(/^Wheel(Front|Rear)[LR]$/.test(p.getName()))w=p;p=p.getParentNode?.();}
+  if(w){const c=w.getWorldTranslation();if(!hub.some(h=>h.n===w.getName()))hub.push({n:w.getName(),c});if(w.getName()!=='WheelFrontL')continue;}
+  const X=new Matrix4().fromArray(n.getWorldMatrix());if(w)X.premultiply(new Matrix4().makeTranslation(...w.getWorldTranslation().map(v=>-v)));const NM=new Matrix3().getNormalMatrix(X),fl=X.determinant()<0;
+  for(const q of M.listPrimitives()){const k=kind(n.getName(),q.getMaterial()?.getName()||''),T=(w?W:K);const t=T[k]??={p:[],n:[],i:[],m:new Map()},P=q.getAttribute('POSITION'),N=q.getAttribute('NORMAL'),I=q.getIndices().getArray(),mp=[];
+    for(let i=0;i<P.getCount();i++){const a=new Vector3(...P.getElement(i,[])).applyMatrix4(X),b=new Vector3(...N.getElement(i,[])).applyMatrix3(NM).normalize(),key=[a.x,a.y,a.z].map(v=>Math.round(v*2e4))+'|'+[b.x,b.y,b.z].map(v=>Math.round(v*40));let j=t.m.get(key);if(j===undefined){j=t.p.length/3;t.m.set(key,j);t.p.push(a.x,a.y,a.z);t.n.push(b.x,b.y,b.z);}mp.push(j);}
+    for(let i=0;i<I.length;i+=3){const a=mp[I[i]],b=mp[I[i+1]],c=mp[I[i+2]];if(a!==b&&b!==c&&a!==c)fl?t.i.push(a,c,b):t.i.push(a,b,c);}}}
+const ch=[];let off=0;const put=a=>{const b=Buffer.from(a.buffer,a.byteOffset,a.byteLength),q=(4-b.length%4)%4,o=off;ch.push(b,Buffer.alloc(q));off+=b.length+q;return[o,a.length];};
+const E={hi:{0:.0005,1:.0006,2:.0012,3:.0003,4:.008,5:.004,6:.0006,7:.0006,8:.001,9:.001,10:.0022,11:.0012,12:.004},lo:{0:.007,1:.007,2:.016,3:.006,4:.03,5:.03,6:.01,7:.01,8:.015,9:.01,10:.009,11:.006,12:.02}};
+const out={hub:Object.fromEntries(hub.map(h=>[h.n,h.c.map(v=>+v.toFixed(4))]))};
+for(const lv of['hi','lo'])for(const[nm,T]of[['k',K],['r',W]]){const p=[],n=[],kd=[],ix=[];for(const k in T){const t=T[k],P=new Float32Array(t.p),N=new Float32Array(t.n);const[i,e]=S.simplifyWithAttributes(new Uint32Array(t.i),P,3,N,3,[1,1,1].map(v=>v*(lv==='hi'?.0025:.005)),null,0,E[lv][k],['ErrorAbsolute','Prune']);
+    const m=new Map(),b=p.length/3;for(const v of i){if(!m.has(v)){m.set(v,b+m.size);p.push(P[v*3],P[v*3+1],P[v*3+2]);n.push(N[v*3],N[v*3+1],N[v*3+2]);kd.push(+k);}ix.push(m.get(v));}console.log(lv,nm,k,t.i.length/3,'->',i.length/3,e.toFixed(4));}
+  const s=Math.max(...p.map(Math.abs));out[lv+nm]={s,p:put(Int16Array.from(p,v=>Math.round(v/s*32767))),n:put(Int8Array.from(n,v=>Math.round(v*127))),k:put(Uint8Array.from(kd)),i:put(p.length/3>65535?Uint32Array.from(ix):Uint16Array.from(ix))};console.log(lv,nm,'Punkte',p.length/3,'Dreiecke',ix.length/3);
+  if(lv==='hi'&&nm==='k'){const h=[];for(let z=-24;z<=24;z++){let y=0;for(let i=0;i<p.length;i+=3)if((kd[i/3]===0||kd[i/3]===1||kd[i/3]===3)&&Math.abs(p[i])<.35&&Math.abs(p[i+2]-z/10)<.06)y=Math.max(y,p[i+1]);h.push(+y.toFixed(3));}console.log('Profil',h.join(' '));out.h=h;let a=[9,9,9],b=[-9,-9,-9];for(let i=0;i<p.length;i++){a[i%3]=Math.min(a[i%3],p[i]);b[i%3]=Math.max(b[i%3],p[i]);}console.log(a,b);}}
+fs.writeFileSync('site/autos.json',JSON.stringify({m:out,b64:Buffer.concat(ch).toString('base64')}));console.log(off,JSON.stringify(out.hub));
